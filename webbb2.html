@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oasis Cafe</title>
+    <style>
+        /* Importing Professional Fonts from Google */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+        /* Color Palette */
+        :root {
+            --primary-green: #2a9d8f; /* Minty Green */
+            --deep-blue: #1d3557;     /* Deep Ocean Blue */
+            --light-bg: #f1faee;      /* Very light aesthetic greenish-white */
+            --white: #ffffff;
+            --text-dark: #333333;
+        }
+
+        /* Global Reset */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            scroll-behavior: smooth; 
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--light-bg); 
+            color: var(--text-dark); 
+        }
+
+        /* --- NAVBAR (Glassmorphism Effect) --- */
+        nav {
+            position: fixed; 
+            top: 0; 
+            width: 100%;
+            background: rgba(29, 53, 87, 0.85); /* Transparent Deep Blue */
+            backdrop-filter: blur(10px); /* Blurs the background behind it */
+            padding: 20px 50px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--primary-green); 
+            font-weight: bold; 
+            letter-spacing: 1px;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        
+        .nav-links a { 
+            color: var(--white); 
+            text-decoration: none; 
+            font-weight: 300; 
+            transition: color 0.3s; 
+        }
+
+        .nav-links a:hover { color: var(--primary-green); }
+
+        /* --- HERO SECTION (Background Image & Main Title) --- */
+        .hero {
+            height: 100vh;
+            /* I added a high-quality placeholder image of a dark aesthetic cafe */
+            background: linear-gradient(rgba(29, 53, 87, 0.7), rgba(29, 53, 87, 0.7)), 
+                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000&auto=format&fit=crop') center/cover;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center; 
+            color: var(--white); 
+            padding: 0 20px;
+        }
+
+        .hero h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4.5rem; 
+            margin-bottom: 15px; 
+        }
+
+        .hero p { 
+            font-size: 1.2rem; 
+            margin-bottom: 40px; 
+            font-weight: 300; 
+            max-width: 600px; 
+        }
+
+        .btn { 
+            background-color: var(--primary-green); 
+            color: var(--white); 
+            padding: 15px 35px; 
+            text-decoration: none; 
+            border-radius: 30px; 
+            font-weight: 600; 
+            transition: all 0.3s ease; 
+        }
+
+        .btn:hover { 
+            background-color: #21867a; 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(42, 157, 143, 0.3);
+        }
+
+        /* --- MENU SECTION (CSS Grid Layout) --- */
+        .menu-section { 
+            padding: 100px 10%; 
+            background-color: var(--light-bg); 
+        }
+
+        .section-title { 
+            text-align: center; 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3rem; 
+            color: var(--deep-blue); 
+            margin-bottom: 50px; 
+        }
+        
+        /* The Grid makes the cards align perfectly on any screen size */
+        .menu-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 40px;
+        }
+
+        /* Individual Menu Cards */
+        .menu-card {
+            background: var(--white); 
+            border-radius: 15px; 
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .menu-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+        }
+
+        .menu-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px dashed #ccc; 
+            padding-bottom: 15px; 
+            margin-bottom: 15px; 
+        }
+
+        .menu-header h3 { color: var(--deep-blue); font-size: 1.4rem; }
+        .price { color: var(--primary-green); font-weight: bold; font-size: 1.3rem; }
+        .menu-card p { font-size: 1rem; color: #666; line-height: 1.6; }
+
+        /* --- FOOTER --- */
+        footer { 
+            background-color: var(--deep-blue); 
+            color: var(--white); 
+            text-align: center; 
+            padding: 40px 20px; 
+        }
+
+        footer h2 { font-family: 'Playfair Display', serif; color: var(--primary-green); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Oasis Cafe</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Aesthetic & Taste</h1>
+        <p>Experience the perfect blend of premium coffee and a calming atmosphere. Your daily escape starts right here.</p>
+        <a href="#menu" class="btn">Explore the Menu</a>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Signature Drinks</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <div class="menu-header">
+                    <h3>Matcha Cloud</h3>
+                    <span class="price">₹250</span>
+                </div>
+                <p>Ceremonial grade matcha topped with a sweet, airy vanilla cold foam. Perfectly balanced.</p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-header">
+                    <h3>Ocean Blue Lemonade</h3>
+                    <span class="price">₹180</span>
+                </div>
+                <p>Refreshing citrus blend with a splash of blue curaçao syrup and crushed mint leaves.</p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-header">
+                    <h3>Pistachio Latte</h3>
+                    <span class="price">₹220</span>
+                </div>
+                <p>Rich dark espresso layered with creamy pistachio milk and roasted crushed nuts.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Oasis Cafe</h2>
+        <p>123 Web Tech Street, Bengaluru</p>
+        <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">© 2026 Oasis Cafe. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
